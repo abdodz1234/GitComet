@@ -3809,7 +3809,7 @@ dependencies = [
 [[package]]
 name = "gpui-ce"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -3889,7 +3889,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_apple"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "block",
@@ -3915,7 +3915,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_collections"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "gpui_ce_util",
  "indexmap",
@@ -3925,7 +3925,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_derive_refineable"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3935,7 +3935,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_linux"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -3983,7 +3983,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_macos"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -4033,7 +4033,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_macros"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -4044,7 +4044,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_media"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "bindgen",
@@ -4058,7 +4058,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_parley"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "fontique",
@@ -4072,7 +4072,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_platform"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "console_error_panic_hook",
  "gpui-ce",
@@ -4086,7 +4086,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_refineable"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "gpui_ce_derive_refineable",
 ]
@@ -4094,7 +4094,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_render"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "gpui-ce",
@@ -4112,7 +4112,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_scheduler"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "async-task",
  "backtrace",
@@ -4127,7 +4127,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_shared_string"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "schemars",
  "serde",
@@ -4137,7 +4137,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_sum_tree"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "heapless 0.9.4",
  "log",
@@ -4148,7 +4148,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_util"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "log",
@@ -4158,7 +4158,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_web"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "console_error_panic_hook",
@@ -4183,7 +4183,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_wgpu"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "anyhow",
  "core-foundation",
@@ -4215,7 +4215,7 @@ dependencies = [
 [[package]]
 name = "gpui_ce_windows"
 version = "0.4.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "accesskit",
  "accesskit_windows",
@@ -4248,7 +4248,7 @@ dependencies = [
 [[package]]
 name = "gpui_xim"
 version = "0.4.0-gpui"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "ahash",
  "hashbrown 0.17.1",
@@ -10116,7 +10116,7 @@ checksum = "163b33ed8786455e2fa5d72f554057ce3f3182425434f756cd39c99839d88e23"
 [[package]]
 name = "xim-ctext"
 version = "0.3.0"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "encoding_rs",
 ]
@@ -10124,7 +10124,7 @@ dependencies = [
 [[package]]
 name = "xim-parser"
 version = "0.2.1"
-source = "git+https://github.com/Havunen/gpui-ce.git?rev=a9e015bcb0568d1403de23b3b16f42fc8060698c#a9e015bcb0568d1403de23b3b16f42fc8060698c"
+source = "git+https://github.com/Havunen/gpui-ce.git?rev=8683159c8cb5c90755891349cfea36f0085d319f#8683159c8cb5c90755891349cfea36f0085d319f"
 dependencies = [
  "bitflags 2.13.2",
 ]

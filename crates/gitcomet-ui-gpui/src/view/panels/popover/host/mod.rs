@@ -1809,6 +1809,7 @@ impl PopoverHost {
                     | PopoverKind::InteractiveCherryPickConfirm { .. }
                     | PopoverKind::RevertCommitConfirm { .. }
                     | PopoverKind::ApplyFileChangeConfirm { .. }
+                    | PopoverKind::RestorePathsConfirm { .. }
                     | PopoverKind::CloseRepoGroupConfirm(_)
             ) {
             window

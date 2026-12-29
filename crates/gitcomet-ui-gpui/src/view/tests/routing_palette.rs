@@ -312,6 +312,29 @@ fn push_on_a_branch_without_commits_says_so() {
     );
 }
 
+/// Checking out a commit records the detached commit at once; the head name
+/// still reads as the old branch until it reloads.
+#[test]
+fn push_with_tags_is_refused_while_a_commit_checkout_is_running() {
+    let origin = Remote {
+        name: "origin".to_string(),
+        url: Some("https://example.com/repo.git".to_string()),
+        default_branch: None,
+    };
+    let mut repo = repo_with_push_state(None, Loadable::Ready(Arc::new(vec![origin])));
+    let actions = |repo: &RepoState| {
+        crate::view::branch_actions::BranchActions::new(repo, &Default::default())
+            .tag_push_unavailable()
+    };
+    assert_eq!(actions(&repo), None);
+
+    repo.detached_head_commit = Some(CommitId("deadbeef".into()));
+    assert_eq!(
+        actions(&repo),
+        Some("HEAD is detached — check out a branch first")
+    );
+}
+
 #[test]
 fn push_request_distinguishes_no_remotes_from_loading_data() {
     let no_remotes = repo_with_push_state(None, Loadable::Ready(Arc::new(Vec::new())));

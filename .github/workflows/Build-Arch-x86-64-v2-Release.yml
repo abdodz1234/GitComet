@@ -1,37 +1,13 @@
-name: Build Arch x86-64-v2 Release
+name: Build Arch x86-64-v2
 
 on:
-  workflow_call:
-    inputs:
-      tag:
-        required: true
-        type: string
-      version:
-        required: true
-        type: string
-      release_id:
-        required: false
-        type: string
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag or branch to build from (e.g. v0.3.6 or main)"
-        required: true
-        type: string
-      version:
-        description: "Optional version override (e.g. 0.3.6). If omitted, derived from tag."
-        required: false
-        type: string
-      release_id:
-        description: "Optional release id for manual backfills"
-        required: false
-        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: build-release-artifacts-${{ inputs.tag || github.event.inputs.tag || github.run_id }}
+  group: build-arch-v2-${{ github.ref_name }}-${{ github.run_id }}
   cancel-in-progress: false
 
 env:
@@ -56,72 +32,9 @@ jobs:
             desktop-file-utils \
             libxcb \
             libxkbcommon \
-            libxkbcommon-x11 \
-            github-cli
-
-      - name: Normalize tag and version
-        id: norm
-        env:
-          INPUT_TAG: ${{ inputs.tag }}
-          DISPATCH_TAG: ${{ github.event.inputs.tag }}
-          INPUT_VERSION: ${{ inputs.version }}
-          DISPATCH_VERSION: ${{ github.event.inputs.version }}
-          INPUT_RELEASE_ID: ${{ inputs.release_id }}
-          DISPATCH_RELEASE_ID: ${{ github.event.inputs.release_id }}
-        run: |
-          set -euo pipefail
-
-          tag="$(echo "${INPUT_TAG:-${DISPATCH_TAG:-}}" | tr -d '[:space:]')"
-          version="$(echo "${INPUT_VERSION:-${DISPATCH_VERSION:-}}" | tr -d '[:space:]')"
-          release_id="$(echo "${INPUT_RELEASE_ID:-${DISPATCH_RELEASE_ID:-}}" | tr -d '[:space:]')"
-
-          if [ -z "$tag" ]; then
-            echo "::error title=Missing tag::Tag is required."
-            exit 1
-          fi
-
-          if [[ "$tag" != v* ]]; then
-            tag="v${tag}"
-          fi
-
-          if [ -z "$version" ]; then
-            version="${tag#v}"
-          fi
-
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
-            echo "::error title=Invalid version::Expected semver like 1.2.3 or 1.2.3-rc.1."
-            exit 1
-          fi
-
-          if [ "$tag" != "v${version}" ]; then
-            echo "::error title=Tag/version mismatch::Tag '$tag' does not match version '$version'."
-            exit 1
-          fi
-
-          {
-            echo "tag=$tag"
-            echo "version=$version"
-            echo "release_id=$release_id"
-          } >> "$GITHUB_OUTPUT"
+            libxkbcommon-x11
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ steps.norm.outputs.tag }}
-          fetch-depth: 0
-
-      - name: Check out release tooling from workflow revision
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ github.repository }}
-          ref: ${{ github.workflow_sha }}
-          path: .release-tooling
-          fetch-depth: 1
-          sparse-checkout: |
-            scripts/lib/cli.sh
-            scripts/check-linux-runtime-deps.sh
-            scripts/package-linux.sh
-            packaging/linux
-          sparse-checkout-cone-mode: false
 
       - name: Cache Rust artifacts
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -136,69 +49,23 @@ jobs:
           ls -lh target/release/gitcomet
 
       - name: Check runtime library dependencies
-        run: .release-tooling/scripts/check-linux-runtime-deps.sh target/release/gitcomet
+        run: scripts/check-linux-runtime-deps.sh target/release/gitcomet
 
       - name: Stage and package tar.gz
-        env:
-          VERSION: ${{ steps.norm.outputs.version }}
         run: |
           set -euo pipefail
           mkdir -p dist/release
 
-          .release-tooling/scripts/package-linux.sh stage \
+          scripts/package-linux.sh stage \
             --binary target/release/gitcomet --source . --out "${RUNNER_TEMP}/payload"
 
-          .release-tooling/scripts/package-linux.sh tarball \
-            --payload "${RUNNER_TEMP}/payload" --version "${VERSION}" --arch "x86_64-v2" --out dist/release
-
-      - name: Generate checksums
-        env:
-          VERSION: ${{ steps.norm.outputs.version }}
-        run: |
-          set -euo pipefail
-          pushd dist/release >/dev/null
-          sha256sum "gitcomet-v${VERSION}-linux-x86_64-v2.tar.gz" > "gitcomet-v${VERSION}-checksums.sha256"
-          popd >/dev/null
+          scripts/package-linux.sh tarball \
+            --payload "${RUNNER_TEMP}/payload" --version "custom" --arch "x86_64-v2" --out dist/release
 
       - name: Upload GitHub Actions artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: gitcomet-linux-x86_64-v2
-          path: dist/release/*
+          path: dist/release/*.tar.gz
           if-no-files-found: error
           retention-days: 30
-
-      - name: Upload assets to GitHub release
-        if: ${{ steps.norm.outputs.release_id != '' }}
-        env:
-          TAG: ${{ steps.norm.outputs.tag }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
-          gh release upload "$TAG" dist/release/* --clobber --repo "$GITHUB_REPOSITORY"
-
-      - name: Emit release summary
-        env:
-          TAG: ${{ steps.norm.outputs.tag }}
-          VERSION: ${{ steps.norm.outputs.version }}
-          RELEASE_ID: ${{ steps.norm.outputs.release_id }}
-        run: |
-          set -euo pipefail
-          uploaded="no"
-          if [ -n "${RELEASE_ID}" ]; then
-            uploaded="yes"
-          fi
-          {
-            echo "### Built release artifacts"
-            echo ""
-            echo "- Tag: \`$TAG\`"
-            echo "- Version: \`$VERSION\`"
-            echo "- Target CPU: \`x86-64-v2\`"
-            echo "- Release upload attempted: \`${uploaded}\`"
-            echo ""
-            echo "Files:"
-            for file in dist/release/*; do
-              echo "- \`${file##*/}\`"
-            done
-          } >> "$GITHUB_STEP_SUMMARY"

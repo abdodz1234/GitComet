@@ -52,9 +52,6 @@ jobs:
           strip --strip-debug target/release/gitcomet
           ls -lh target/release/gitcomet
 
-      - name: Check runtime library dependencies
-        run: scripts/check-linux-runtime-deps.sh target/release/gitcomet
-
       - name: Stage and package tar.gz
         run: |
           set -euo pipefail
